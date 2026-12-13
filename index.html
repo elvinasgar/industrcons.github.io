@@ -259,6 +259,56 @@
   .events-format{display:flex;gap:10px;align-items:flex-start;font-size:0.86rem;color:#DCE3E8;}
   .events-format b{color:#fff;}
 
+  /* TalentIQ featured section */
+  @keyframes scanLine{0%{top:-10%;}100%{top:110%;}}
+  @keyframes barGrow{from{width:0;}to{width:var(--w);}}
+  @keyframes ringSpin{to{transform:rotate(360deg);}}
+  .talent-section{position:relative;overflow:hidden;color:var(--concrete);padding:84px 0;
+    background:linear-gradient(135deg,#0F1418 0%,#16222C 50%,#10202E 100%);}
+  .talent-section::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(31,92,153,0.18) 1px,transparent 1px),linear-gradient(90deg,rgba(31,92,153,0.18) 1px,transparent 1px);
+    background-size:44px 44px;animation:gridDrift 8s linear infinite;}
+  .talent-glow{position:absolute;width:380px;height:380px;border-radius:50%;filter:blur(80px);opacity:0.35;pointer-events:none;
+    background:var(--blue);top:-100px;left:-80px;animation:blobFloat1 10s ease-in-out infinite;}
+  .talent-glow.g2{background:var(--signal);top:auto;left:auto;bottom:-120px;right:-60px;width:300px;height:300px;animation:blobFloat2 12s ease-in-out infinite;}
+  .talent-wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 0.9fr;gap:44px;align-items:center;}
+  .talent-badge{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:0.76rem;
+    letter-spacing:0.08em;text-transform:uppercase;color:#BFD9F2;border:1px solid rgba(91,155,213,0.5);padding:6px 13px;border-radius:20px;margin-bottom:18px;}
+  .talent-badge::before{content:"●";color:#5BA3E0;animation:pulseDot 1.8s ease-in-out infinite;}
+  .talent-section h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1;}
+  .talent-section h2 span{background:linear-gradient(90deg,#5BA3E0,var(--signal),#5BA3E0);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--signal);animation:gradientShift 5s ease-in-out infinite;}
+  .talent-tagline{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:#8FB4D6;margin-top:12px;}
+  .talent-lead{margin-top:16px;color:#C6CDD2;max-width:560px;}
+  .talent-features{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0;}
+  .talent-features li{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:12px;
+    padding:14px 14px 14px 44px;position:relative;font-size:0.88rem;color:#DCE3E8;transition:transform .2s,border-color .2s,box-shadow .2s;}
+  .talent-features li:hover{transform:translateY(-3px);border-color:#5BA3E0;box-shadow:0 0 24px rgba(91,163,224,0.25);}
+  .talent-features li .ti{position:absolute;left:12px;top:12px;font-size:1.3rem;}
+  .talent-features li b{display:block;color:#fff;font-size:0.92rem;margin-bottom:2px;}
+  .talent-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .talent-cta .btn-primary{animation:glowPulse 2.4s ease-in-out infinite;}
+  .talent-panel{position:relative;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);
+    border-radius:18px;padding:26px;backdrop-filter:blur(8px);overflow:hidden;}
+  .talent-panel::after{content:"";position:absolute;left:0;right:0;height:2px;top:-10%;
+    background:linear-gradient(90deg,transparent,#5BA3E0,transparent);animation:scanLine 4s linear infinite;}
+  .talent-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .talent-panel-head b{font-family:'Space Grotesk',sans-serif;}
+  .talent-sample{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;color:#8A9199;letter-spacing:0.05em;text-transform:uppercase;}
+  .talent-ring{width:110px;height:110px;border-radius:50%;margin:0 auto 20px;position:relative;
+    background:conic-gradient(#5BA3E0 0 78%,rgba(255,255,255,0.1) 78% 100%);display:flex;align-items:center;justify-content:center;animation:fadeInUp .6s ease both;}
+  .talent-ring::before{content:"";position:absolute;inset:9px;background:#16222C;border-radius:50%;}
+  .talent-ring span{position:relative;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;}
+  .talent-bars{display:flex;flex-direction:column;gap:12px;}
+  .talent-bar label{display:flex;justify-content:space-between;font-size:0.78rem;color:#B9C2C9;margin-bottom:5px;}
+  .talent-bar i{display:block;height:7px;border-radius:5px;background:rgba(255,255,255,0.1);overflow:hidden;}
+  .talent-bar i::before{content:"";display:block;height:100%;border-radius:5px;width:var(--w);
+    background:linear-gradient(90deg,#5BA3E0,var(--signal));animation:barGrow 1.4s ease both;}
+  .talent-foot{margin-top:18px;font-size:0.74rem;color:#8A9199;}
+  @media (max-width:860px){.talent-wrap{grid-template-columns:1fr;}.talent-features{grid-template-columns:1fr;}}
+  @media (prefers-reduced-motion: reduce){.talent-section::before,.talent-glow,.talent-panel::after,.talent-badge::before,.talent-section h2 span,.talent-cta .btn-primary,.talent-bar i::before,.talent-ring{animation:none !important;}}
+
+
   /* IndustrCons Consulting — futuristic services section */
   .consulting-section{
     position:relative;overflow:hidden;color:var(--concrete);
@@ -421,6 +471,7 @@
   <nav class="wrap">
     <div class="logo"><img src="logo.png" alt="IndustrCons logo"></div>
     <div class="nav-links">
+      <a href="#talentiq">TalentIQ</a>
       <a href="#tools" data-i18n="nav_tools">Alətlər</a>
       <a href="#ecosystem" data-i18n="nav_eco">Platformalar</a>
       <a href="#events" data-i18n="nav_events">IC Events</a>
@@ -449,13 +500,48 @@
     <p data-i18n="hero_sub">IndustrCons — mühəndislərin, sahə mütəxəssislərinin və tələbələrin vakansiya paylaşdığı, networking qurduğu icmadır. Estimator, Docs, Workspace, AI, Biliklər Mərkəzi, Oyunlar, Virtual Təcrübə və Mühəndislik Xəritəsi — hamısı bir ekosistemdə.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#ecosystem" data-i18n="hero_cta1">Ekosistemi kəşf et</a>
+      <a class="btn btn-ghost" href="#talentiq" data-i18n="hero_cta3">TalentIQ: CV-ni yoxla</a>
       <a class="btn btn-ghost" href="#groups" data-i18n="hero_cta2">İcma qruplarını gör</a>
     </div>
     <div class="stat-row">
-      <div class="stat"><b class="mono">9</b><span data-i18n="stat1">rəqəmsal platforma</span></div>
+      <div class="stat"><b class="mono">10</b><span data-i18n="stat1">rəqəmsal platforma</span></div>
       <div class="stat"><b class="mono">12+</b><span data-i18n="stat2">ixtisaslaşmış qrup</span></div>
       <div class="stat"><b class="mono">1000+</b><span data-i18n="stat3">üzv</span></div>
       <div class="stat"><b class="mono">3</b><span data-i18n="stat4">dil: AZ / EN / RU</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="talentiq" class="talent-section">
+  <span class="talent-glow"></span><span class="talent-glow g2"></span>
+  <div class="wrap talent-wrap">
+    <div>
+      <span class="talent-badge" data-i18n="tq_badge">Yeni · Karyera Platforması</span>
+      <h2><span>TalentIQ</span> <b style="font-weight:700;" data-i18n="tq_by">by IndustrCons</b></h2>
+      <p class="talent-tagline">Your Career. Your Potential. Your Next Opportunity.</p>
+      <p class="talent-lead" data-i18n="tq_lead">CV-ni hazırlayın, dəyərləndirin və hədəf vakansiyaya uyğunlaşdırın — hamısı bir platformada. TalentIQ işə qəbul sistemlərinin (ATS) tələblərinə cavab verən CV yaratmağa kömək edir.</p>
+      <ul class="talent-features">
+        <li><span class="ti">📝</span><b data-i18n="tq1_h">CV Hazırlama</b><span data-i18n="tq1_p">Addım-addım peşəkar CV qurun.</span></li>
+        <li><span class="ti">🔍</span><b data-i18n="tq2_h">CV Dəyərləndirmə</b><span data-i18n="tq2_p">CV-nizin güclü və zəif tərəflərini görün.</span></li>
+        <li><span class="ti">🤖</span><b data-i18n="tq3_h">ATS-ə Uyğun CV</b><span data-i18n="tq3_p">İşə qəbul sistemlərindən keçən format.</span></li>
+        <li><span class="ti">🎯</span><b data-i18n="tq4_h">Vakansiya ilə Müqayisə</b><span data-i18n="tq4_p">CV-ni konkret vakansiyanın tələbləri ilə yoxlayın.</span></li>
+        <li><span class="ti">⚡</span><b data-i18n="tq5_h">Avtomatik CV Yaratma</b><span data-i18n="tq5_p">Vakansiyaya uyğun CV-ni sürətlə hazırlayın.</span></li>
+        <li><span class="ti">🏗️</span><b data-i18n="tq6_h">Sahə üçün hazırlanıb</b><span data-i18n="tq6_p">IndustrCons icmasının karyera ekosistemi ilə uyğun.</span></li>
+      </ul>
+      <div class="talent-cta">
+        <a class="btn btn-primary" href="https://elvinasgar.github.io/TalentIQ-IC/#/" target="_blank" rel="noopener" data-i18n="tq_open">TalentIQ-i aç ↗</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,0.3);" href="#roadmap" data-i18n="tq_road">Karyera Xəritəsinə bax</a>
+      </div>
+    </div>
+    <div class="talent-panel" aria-hidden="true">
+      <div class="talent-panel-head"><b>CV Match</b><span class="talent-sample" data-i18n="tq_sample">nümunə vizual</span></div>
+      <div class="talent-ring"><span>78%</span></div>
+      <div class="talent-bars">
+        <div class="talent-bar"><label><span>ATS</span><span>82%</span></label><i style="--w:82%"></i></div>
+        <div class="talent-bar"><label><span data-i18n="tq_b2">Açar sözlər</span><span>70%</span></label><i style="--w:70%"></i></div>
+        <div class="talent-bar"><label><span data-i18n="tq_b3">Struktur</span><span>88%</span></label><i style="--w:88%"></i></div>
+      </div>
+      <p class="talent-foot" data-i18n="tq_foot">Rəqəmlər dizayn nümunəsidir, real nəticə deyil.</p>
     </div>
   </div>
 </section>
@@ -1120,6 +1206,12 @@ const I18N = {
     hero_title:'Tikinti sənayesinin insanlarını və <span>alətlərini</span> bir yerə yığırıq.',
     hero_sub:"IndustrCons — mühəndislərin, sahə mütəxəssislərinin və tələbələrin vakansiya paylaşdığı, networking qurduğu icmadır. Estimator, Docs, Workspace, AI, Biliklər Mərkəzi, Oyunlar, Virtual Təcrübə və Mühəndislik Xəritəsi — hamısı bir ekosistemdə.",
     hero_cta1:"Ekosistemi kəşf et", hero_cta2:"İcma qruplarını gör",
+    hero_cta3:"TalentIQ: CV-ni yoxla", tq_badge:"Yeni · Karyera Platforması", tq_by:"by IndustrCons",
+    tq_lead:"CV-ni hazırlayın, dəyərləndirin və hədəf vakansiyaya uyğunlaşdırın — hamısı bir platformada. TalentIQ işə qəbul sistemlərinin (ATS) tələblərinə cavab verən CV yaratmağa kömək edir.",
+    tq1_h:"CV Hazırlama", tq1_p:"Addım-addım peşəkar CV qurun.", tq2_h:"CV Dəyərləndirmə", tq2_p:"CV-nizin güclü və zəif tərəflərini görün.",
+    tq3_h:"ATS-ə Uyğun CV", tq3_p:"İşə qəbul sistemlərindən keçən format.", tq4_h:"Vakansiya ilə Müqayisə", tq4_p:"CV-ni konkret vakansiyanın tələbləri ilə yoxlayın.",
+    tq5_h:"Avtomatik CV Yaratma", tq5_p:"Vakansiyaya uyğun CV-ni sürətlə hazırlayın.", tq6_h:"Sahə üçün hazırlanıb", tq6_p:"IndustrCons icmasının karyera ekosistemi ilə uyğun.",
+    tq_open:"TalentIQ-i aç ↗", tq_road:"Karyera Xəritəsinə bax", tq_sample:"nümunə vizual", tq_b2:"Açar sözlər", tq_b3:"Struktur", tq_foot:"Rəqəmlər dizayn nümunəsidir, real nəticə deyil.",
     stat1:"rəqəmsal platforma", stat2:"ixtisaslaşmış qrup", stat3:"üzv", stat4:"dil: AZ / EN / RU",
     tools_tag:"Rəqəmsal Alətlər", tools_h2:"İşinizi sürətləndirən rəqəmsal alətlər", tools_p:"İcmamızdan doğulan alətlər — sahədə real ehtiyaclara görə hazırlanıb, pulsuz istifadə üçün açıqdır.",
     est_p:"Tikinti layihənizin dəyərini saniyələr içində hesablayın: sahə, mərtəbə, bina növünə görə dəqiq smeta, material miqdarı və printable PDF hesabat.",
@@ -1210,6 +1302,12 @@ const I18N = {
     hero_title:'Bringing together the people and <span>tools</span> of the construction industry.',
     hero_sub:"IndustrCons is a community where engineers, site professionals and students share jobs and build networks. Estimator, Docs, Workspace, AI, Knowledge Center, Games, Virtual Internship and Engineering Map — all in one ecosystem.",
     hero_cta1:"Explore the ecosystem", hero_cta2:"See community groups",
+    hero_cta3:"TalentIQ: check your CV", tq_badge:"New · Career Platform", tq_by:"by IndustrCons",
+    tq_lead:"Build your CV, evaluate it and tailor it to a target job — all in one platform. TalentIQ helps you create a CV that meets the requirements of applicant tracking systems (ATS).",
+    tq1_h:"CV Builder", tq1_p:"Build a professional CV step by step.", tq2_h:"CV Evaluation", tq2_p:"See the strengths and weak points of your CV.",
+    tq3_h:"ATS-Friendly CV", tq3_p:"A format that passes hiring systems.", tq4_h:"Job Match Comparison", tq4_p:"Check your CV against a specific job's requirements.",
+    tq5_h:"Automatic CV Generation", tq5_p:"Quickly produce a CV tailored to the vacancy.", tq6_h:"Built for the field", tq6_p:"Fits the IndustrCons community's career ecosystem.",
+    tq_open:"Open TalentIQ ↗", tq_road:"See the Career Roadmap", tq_sample:"sample visual", tq_b2:"Keywords", tq_b3:"Structure", tq_foot:"Figures are a design sample, not a real result.",
     stat1:"digital platforms", stat2:"specialized groups", stat3:"members", stat4:"languages: AZ / EN / RU",
     tools_tag:"Digital Tools", tools_h2:"Digital tools that speed up your work", tools_p:"Tools born from our community — built for real field needs, free to use.",
     est_p:"Calculate your construction project's cost in seconds: accurate estimates by area, floor and building type, material quantities and a printable PDF report.",
@@ -1300,6 +1398,12 @@ const I18N = {
     hero_title:'Объединяем людей и <span>инструменты</span> строительной отрасли.',
     hero_sub:"IndustrCons — сообщество, где инженеры, специалисты и студенты делятся вакансиями и создают деловые связи. Estimator, Docs, Workspace, AI, Knowledge Center, Games, виртуальная стажировка и карта инженерии — всё в одной экосистеме.",
     hero_cta1:"Изучить экосистему", hero_cta2:"Посмотреть группы сообщества",
+    hero_cta3:"TalentIQ: проверьте резюме", tq_badge:"Новое · Карьерная платформа", tq_by:"by IndustrCons",
+    tq_lead:"Создайте резюме, оцените его и адаптируйте под целевую вакансию — всё на одной платформе. TalentIQ помогает составить резюме, соответствующее требованиям систем отбора кандидатов (ATS).",
+    tq1_h:"Создание резюме", tq1_p:"Пошагово создайте профессиональное резюме.", tq2_h:"Оценка резюме", tq2_p:"Увидьте сильные и слабые стороны резюме.",
+    tq3_h:"Резюме для ATS", tq3_p:"Формат, проходящий системы отбора.", tq4_h:"Сравнение с вакансией", tq4_p:"Проверьте резюме по требованиям конкретной вакансии.",
+    tq5_h:"Автоматическое создание", tq5_p:"Быстро подготовьте резюме под вакансию.", tq6_h:"Создано для отрасли", tq6_p:"Вписывается в карьерную экосистему IndustrCons.",
+    tq_open:"Открыть TalentIQ ↗", tq_road:"Смотреть карьерный путь", tq_sample:"пример визуала", tq_b2:"Ключевые слова", tq_b3:"Структура", tq_foot:"Цифры — пример дизайна, а не реальный результат.",
     stat1:"цифровых платформ", stat2:"специализированных групп", stat3:"участников", stat4:"языки: AZ / EN / RU",
     tools_tag:"Цифровые инструменты", tools_h2:"Цифровые инструменты для ускорения работы", tools_p:"Инструменты, рождённые нашим сообществом — созданы под реальные нужды отрасли, бесплатны для использования.",
     est_p:"Рассчитайте стоимость проекта за секунды: точная смета по площади, этажам и типу здания, объём материалов и PDF-отчёт для печати.",
@@ -1427,6 +1531,7 @@ var AI_RULES = [
   {kw:["mission","missiya","миссия","vision","vizyon","видение","values","dəyər","ценност"], az:"IndustrCons-un missiya, vizyon və dəyərlərini #mission bölməsində tapa bilərsiniz.", en:"You can find IndustrCons' mission, vision and values in the #mission section.", ru:"Миссию, видение и ценности IndustrCons вы найдёте в разделе #mission."},
   {kw:["təcrübə","internship","стажировка","virtual"], az:"Virtual Təcrübə Proqramımız 2 aylıqdır, mentorluq və sertifikat daxildir. Ətraflı: #internship bölməsinə baxın və ya https://elvinasgar.github.io/IndustrCons-Virtual-Internship/", en:"Our Virtual Internship Program is 2 months, includes mentorship and a certificate. See the #internship section or https://elvinasgar.github.io/IndustrCons-Virtual-Internship/", ru:"Наша программа виртуальной стажировки длится 2 месяца, включает наставничество и сертификат. Смотрите раздел #internship или https://elvinasgar.github.io/IndustrCons-Virtual-Internship/"},
   {kw:["vakansiya","iş","job","vacancy","вакансия","работа"], az:"Vakansiyalar üçün İnşaat Vakansiyaları, Ümumi Vakansiyalar və digər ixtisas qruplarımıza qoşulun (#groups bölməsi).", en:"For jobs, join our Construction Jobs, General Vacancies and other specialty groups (#groups section).", ru:"Для вакансий вступите в наши группы (раздел #groups)."},
+  {kw:["talentiq","cv hazırla","ats","resume","резюме","cv builder"], az:"TalentIQ ilə CV hazırlaya, dəyərləndirə, ATS-ə uyğunlaşdıra və vakansiya ilə müqayisə edə bilərsiniz: https://elvinasgar.github.io/TalentIQ-IC/#/", en:"With TalentIQ you can build, evaluate, make ATS-friendly and match your CV to a job: https://elvinasgar.github.io/TalentIQ-IC/#/", ru:"С TalentIQ можно создать и оценить резюме, адаптировать под ATS и сравнить с вакансией: https://elvinasgar.github.io/TalentIQ-IC/#/"},
   {kw:["cv","linkedin","резюме"], az:"CV və LinkedIn hazırlama xidmətimiz var — WhatsApp: +994 77 588 97 27", en:"We offer CV & LinkedIn preparation — WhatsApp: +994 77 588 97 27", ru:"У нас есть услуга подготовки CV и LinkedIn — WhatsApp: +994 77 588 97 27"},
   {kw:["sertifikat","certificate","сертификат"], az:"Virtual Təcrübə Proqramını uğurla bitirənlərə sertifikat təqdim olunur.", en:"A certificate is awarded to those who successfully complete the Virtual Internship Program.", ru:"Сертификат выдаётся тем, кто успешно завершил программу стажировки."},
   {kw:["qrup","group","группа"], az:"12+ ixtisas qrupumuz var: HSE, MEP, HR, Tenderlər, PM, QA/QC, Planning və s. #groups bölməsinə baxın.", en:"We have 12+ specialty groups: HSE, MEP, HR, Tenders, PM, QA/QC, Planning and more. See #groups.", ru:"У нас 12+ групп по специальностям: HSE, MEP, HR, тендеры, PM, QA/QC, планирование и др. Смотрите #groups."},
