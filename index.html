@@ -42,6 +42,8 @@
   }
   nav.wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px;}
   .logo{display:flex;align-items:center;gap:10px;}
+  a.logo{cursor:pointer;transition:transform .2s ease, opacity .2s ease;}
+  a.logo:hover{transform:scale(1.04);opacity:.9;}
   .logo img{height:46px;width:auto;display:block;}
   .nav-links{display:flex;gap:18px;font-size:0.84rem;font-weight:500;flex-wrap:nowrap;}
   @media (max-width:1240px){ .nav-links{display:none;} }
@@ -466,11 +468,11 @@
   a:focus-visible, button:focus-visible{outline:2px solid var(--signal);outline-offset:2px;}
 </style>
 </head>
-<body>
+<body id="top">
 
 <header>
   <nav class="wrap">
-    <div class="logo"><img src="industrcons-logo.png" alt="IndustrCons logo"></div>
+    <a class="logo" href="./" data-home="1" aria-label="IndustrCons — əsas səhifə" title="IndustrCons"><img src="industrcons-logo.png" alt="IndustrCons logo"></a>
     <div class="nav-links">
       <a href="#talentiq">TalentIQ</a>
       <a href="#tools" data-i18n="nav_tools">Alətlər</a>
@@ -1133,8 +1135,7 @@
         <p style="color:var(--signal);font-size:0.85rem;font-weight:600;margin-top:2px;" data-i18n="founder_tag">IndustrCons-un yaradıcısı</p>
         <p data-i18n="founder_p">IndustrCons Azərbaycanda tikinti sektorunda şəffaf əlaqə, əlçatan qiymətləndirmə və peşəkar dəstək ehtiyacından yaranıb. Məqsəd — sahədəki hər kəsə, təcrübəsindən asılı olmayaraq, doğru resurs və doğru insanlarla əlaqə imkanı yaratmaqdır.</p>
         <div class="founder-contact">
-          <a href="mailto:elvinasgarov12@gmail.com">✉️ elvinasgarov12@gmail.com</a>
-          <a href="tel:+994775889727">📞 +994 77 588 97 27</a>
+          <a href="mailto:industrcons@gmail.com">✉️ industrcons@gmail.com</a>
           <a href="https://www.linkedin.com/in/elvinasgarov/" target="_blank" rel="noopener">in LinkedIn (şəxsi)</a>
         </div>
       </div>
@@ -1163,7 +1164,7 @@
 <footer id="contact">
   <div class="wrap footer-grid">
     <div>
-      <div class="logo"><img src="industrcons-logo.png" alt="IndustrCons logo" style="height:32px;"></div>
+      <a class="logo" href="./" data-home="1" aria-label="IndustrCons — əsas səhifə" title="IndustrCons"><img src="industrcons-logo.png" alt="IndustrCons logo" style="height:32px;"></a>
       <p style="max-width:340px;" data-i18n="footer_p">Azərbaycanda tikinti sənayesi üçün icma, virtual təcrübə, karyera xəritəsi və rəqəmsal alətlər platforması.</p>
       <p style="margin-top:10px;font-size:0.85rem;"><a href="mailto:industrcons@gmail.com">✉️ industrcons@gmail.com</a></p>
     </div>
@@ -1614,6 +1615,17 @@ document.addEventListener('DOMContentLoaded', function(){
     if(aiSend){ aiSend.addEventListener('click', handleAiSend); }
     if(aiInput){ aiInput.addEventListener('keydown', function(e){ if(e.key==='Enter') handleAiSend(); }); }
   }catch(err){ console.error('IndustrCons AI init error:', err); }
+});
+document.addEventListener('DOMContentLoaded', function(){
+  try{
+    document.querySelectorAll('a[data-home]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        window.scrollTo({top:0, behavior:'smooth'});
+        if(history.replaceState){ history.replaceState(null, '', location.pathname + location.search); }
+      });
+    });
+  }catch(err){ console.error('IndustrCons logo link error:', err); }
 });
 </script>
 
